@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة نيلفرت للتجارة الزراعية ذ.م.م</title>
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        .header-box { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .kpi-card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-right: 4px solid #2e7d32; height: 100%; }
+        .kpi-title { font-size: 0.9rem; color: #666; margin-bottom: 5px; }
+        .kpi-value { font-size: 1.3rem; font-weight: bold; color: #1b5e20; }
+        .alert-card { border-right-color: #d32f2f; }
+        .alert-card .kpi-value { color: #d32f2f; }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+    <div class="header-box d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h4 class="mb-1">شركة نيلفرت للتجارة الزراعية ذ.م.م</h4>
+            <small>حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988065385 | العملة: ل.س</small>
+        </div>
+        <div class="mt-2 mt-md-0">
+            <a href="/admin/" class="btn btn-light fw-bold text-success">⚙️ إدارة البيانات والإدخال</a>
+        </div>
+    </div>
+
+    <h5 class="mb-3 text-secondary">ملخص المؤشرات المالية والمستودعية الفوري</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">إجمالي المبيعات (الإخراجات)</div><div class="kpi-value">{{ total_sales|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">إجمالي المشتريات (الإدخالات)</div><div class="kpi-value">{{ total_purchases|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">إجمالي ذمم العملاء (لنا)</div><div class="kpi-value">{{ total_customer_debt|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">إجمالي ذمم الموردين (علينا)</div><div class="kpi-value">{{ total_supplier_debt|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">الرصيد النقدي في الصندوق</div><div class="kpi-value">{{ current_cash_balance|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">قيمة المخزون الحالي</div><div class="kpi-value">{{ inventory_value|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card"><div class="kpi-title">صافي الربح التقديري</div><div class="kpi-value">{{ net_profit|floatformat:0 }} ل.س</div></div></div>
+        <div class="col-6 col-md-3"><div class="kpi-card {% if low_stock_count > 0 %}alert-card{% endif %}"><div class="kpi-title">أصناف منخفضة المخزون</div><div class="kpi-value">{{ low_stock_count }} أصناف</div></div></div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">آخر فواتير المبيعات (اضغط للطباعة)</div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>الطباعة</th></tr>
+                </thead>
+                <tbody>
+                    {% for inv in recent_invoices %}
+                    <tr>
+                        <td>#{{ inv.invoice_number }}</td><td>{{ inv.date }}</td><td>{{ inv.customer.name }}</td>
+                        <td class="fw-bold">{{ inv.total_amount|floatformat:0 }} ل.س</td>
+                        <td><a href="{% url 'print_invoice' inv.id %}" target="_blank" class="btn btn-sm btn-outline-success">🖨️ طباعة</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-3">لا توجد فواتير مسجلة بعد</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
