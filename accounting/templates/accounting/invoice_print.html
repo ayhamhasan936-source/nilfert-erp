@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>فاتورة رقم {{ invoice.invoice_number }}</title>
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { background: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; padding: 20px; }
+        .invoice-box { max-width: 800px; margin: auto; border: 2px solid #1b5e20; padding: 25px; border-radius: 8px; }
+        @media print { .no-print { display: none; } .invoice-box { border: none; padding: 0; } }
+    </style>
+</head>
+<body>
+<div class="text-center mb-3 no-print"><button onclick="window.print()" class="btn btn-success px-4">🖨️ طباعة الفاتورة الآن</button></div>
+<div class="invoice-box">
+    <div class="row border-bottom pb-3 mb-3 align-items-center">
+        <div class="col-6 text-end">
+            <h5 class="fw-bold text-success mb-1">شركة نيلفرت للتجارة الزراعية ذ.م.م</h5>
+            <p class="mb-0 small">224 - العزيزية - بجانب كنيسة اللاتين</p>
+            <p class="mb-0 small">هاتف: 0988065385 | سوريا - حلب</p>
+        </div>
+        <div class="col-6 text-start" dir="ltr">
+            <h5 class="fw-bold text-success mb-1">Nilfert Agro Trading LLC</h5>
+            <p class="mb-0 small">Al-Aziziyah - next to the Latin Church, 224</p>
+            <p class="mb-0 small">Tel: 0988065385 | Syria - Aleppo</p>
+        </div>
+    </div>
+    <div class="row mb-3 bg-light p-2 rounded">
+        <div class="col-6"><p class="mb-1"><strong>رقم الفاتورة:</strong> {{ invoice.invoice_number }}</p><p class="mb-0"><strong>اسم العميل:</strong> {{ invoice.customer.name }}</p></div>
+        <div class="col-6"><p class="mb-1"><strong>التاريخ:</strong> {{ invoice.date }}</p><p class="mb-0"><strong>رصيد العميل الحالي:</strong> {{ invoice.customer.current_balance|floatformat:0 }} ل.س</p></div>
+    </div>
+    <table class="table table-bordered text-center">
+        <thead class="table-success"><tr><th>م</th><th>مواصفات البضاعة</th><th>المقدار</th><th>السعر</th><th>القيمة الإجمالية</th></tr></thead>
+        <tbody>
+            {% for item in invoice.salesitem_set.all %}
+            <tr><td>{{ forloop.counter }}</td><td class="text-end">{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price|floatformat:0 }}</td><td class="fw-bold">{{ item.total_price|floatformat:0 }}</td></tr>
+            {% endfor %}
+        </tbody>
+        <tfoot><tr class="table-light"><th colspan="4" class="text-end">المجموع الإجمالي للفاتورة (ل.س)</th><th class="fs-5 text-success">{{ invoice.total_amount|floatformat:0 }} ل.س</th></tr></tfoot>
+    </table>
+    <div class="row mt-5 pt-3 text-center"><div class="col-6">إعداد: ........................................</div><div class="col-6">توقيع المسؤول: ........................................</div></div>
+</div>
+</body>
+</html>
