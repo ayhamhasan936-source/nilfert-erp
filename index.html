@@ -25,7 +25,6 @@
 </style>
 </head>
 <body>
-
 <div class="header">
   <div>
     <h1>NILFERT AGRO TRADING LLC</h1>
@@ -33,11 +32,9 @@
   </div>
   <button class="lang-btn" onclick="toggleLang()" id="langBtn">Türkçe 🇹🇷</button>
 </div>
-
 <div class="grid">
   <div class="card"><h3 id="t_status">حالة المخزون الحالية</h3><div class="val status-ok" id="v_status">المخزون كافٍ</div></div>
-  <div class="card"><h3 id="t_open">الرصيد الافتتاحي (كيس)</h3><div class="val" id="v_open">...</div></div>
-  <div class="card"><h3 id="t_rem">الرصيد الباقي بالمستودع من أكياس التعبئة</h3><div class="val" id="v_rem">...</div></div>
+  <div class="card"><h3 id="t_rem">الرصيد المتبقي بالمستودع من أكياس التعبئة</h3><div class="val" id="v_rem">...</div></div>
   <div class="card"><h3 id="t_inCount">عدد الآليات الداخلة إلى الشركة</h3><div class="val" id="v_inCount">...</div></div>
   <div class="card"><h3 id="t_outCount">عدد الآليات الخارجة من الشركة</h3><div class="val" id="v_outCount">...</div></div>
   <div class="card"><h3 id="t_outTon">كمية خارجة من الشركة (طن)</h3><div class="val" id="v_outTon">...</div></div>
@@ -45,7 +42,6 @@
   <div class="card"><h3 id="t_scaleTon">كمية داخلة من القبان (طن)</h3><div class="val" id="v_scaleTon">...</div></div>
   <div class="card"><h3 id="t_diffTon">فرق الوزن (طن)</h3><div class="val" id="v_diffTon">...</div></div>
 </div>
-
 <div class="form-section">
   <div class="form-header">
     <h3 id="t_addTitle" style="margin:0;">إدخال حركة يومية جديدة</h3>
@@ -54,8 +50,6 @@
       <option value="Outbound" id="opt_out">حركة خروج آلية جديدة</option>
     </select>
   </div>
-
-  <!-- نموذج حركة الدخول -->
   <div class="form-grid" id="inboundFields">
     <input type="text" id="inVeh" placeholder="رقم الآلية">
     <input type="text" id="inRole" placeholder="رقم مكتب الدور">
@@ -66,8 +60,6 @@
     <input type="date" id="inDate">
     <button class="submit" onclick="saveData()" id="btn_saveIn">حفظ حركة الدخول</button>
   </div>
-
-  <!-- نموذج حركة الخروج -->
   <div class="form-grid hidden" id="outboundFields">
     <input type="text" id="outVeh" placeholder="رقم الآلية">
     <input type="text" id="outDriver" placeholder="اسم السائق">
@@ -80,17 +72,15 @@
     <button class="submit" onclick="saveData()" id="btn_saveOut">حفظ حركة الخروج</button>
   </div>
 </div>
-
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycby6BPHiO5lPI0W7ffhg7Qx2F6lsYyqsGyI89pm75nLnrJk9idpkw6G0mqLDMjKnVwoihA/exec";
 let lang = 'ar';
 let nextOutSeq = 1;
-
 const dict = {
   ar: {
     subTitle: "نظام إدارة حركة الآليات ومخزون أكياس التعبئة", langBtn: "Türkçe 🇹🇷",
-    t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ", t_open: "الرصيد الافتتاحي (كيس)",
-    t_rem: "الرصيد الباقي بالمستودع من أكياس التعبئة", t_inCount: "عدد الآليات الداخلة إلى الشركة",
+    t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ",
+    t_rem: "الرصيد المتبقي بالمستودع من أكياس التعبئة", t_inCount: "عدد الآليات الداخلة إلى الشركة",
     t_outCount: "عدد الآليات الخارجة من الشركة", t_outTon: "كمية خارجة من الشركة (طن)",
     t_portTon: "كمية داخلة من المرفأ (طن)", t_scaleTon: "كمية داخلة من القبان (طن)", t_diffTon: "فرق الوزن (طن)",
     t_addTitle: "إدخال حركة يومية جديدة", opt_in: "حركة دخول آلية جديدة", opt_out: "حركة خروج آلية جديدة",
@@ -101,7 +91,7 @@ const dict = {
   },
   tr: {
     subTitle: "Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi", langBtn: "العربية 🇸🇾",
-    t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli", t_open: "Açılış Bakiyesi (Çuval)",
+    t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli",
     t_rem: "Depoda Kalan Ambalaj Çuvalı", t_inCount: "Şirkete Giren Araç Sayısı",
     t_outCount: "Şirketten Çıkan Araç Sayısı", t_outTon: "Şirketten Çıkan Miktar (Ton)",
     t_portTon: "Limandan Gelen Miktar (Ton)", t_scaleTon: "Kantardan Gelen Miktar (Ton)", t_diffTon: "Ağırlık Farkı (Ton)",
@@ -112,19 +102,16 @@ const dict = {
     p_bags: "Çuval Sayısı", p_dest: "Varış Yeri", p_merch: "Tüccar Adı", p_ton: "Ağırlık (Ton)"
   }
 };
-
 function switchForm() {
   const type = document.getElementById('moveType').value;
   document.getElementById('inboundFields').classList.toggle('hidden', type !== 'Inbound');
   document.getElementById('outboundFields').classList.toggle('hidden', type !== 'Outbound');
 }
-
 function toggleLang() {
   lang = lang === 'ar' ? 'tr' : 'ar';
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const d = dict[lang];
   for (let k in d) { if(document.getElementById(k)) document.getElementById(k).innerText = d[k]; }
-  
   ['inVeh', 'outVeh'].forEach(id => document.getElementById(id).placeholder = d.p_veh);
   ['inDriver', 'outDriver'].forEach(id => document.getElementById(id).placeholder = d.p_drv);
   ['inPhone', 'outPhone'].forEach(id => document.getElementById(id).placeholder = d.p_phone);
@@ -136,7 +123,6 @@ function toggleLang() {
   document.getElementById('outMerchant').placeholder = d.p_merch;
   document.getElementById('outTon').placeholder = d.p_ton;
 }
-
 function countUntilLastVehicle(rows, colIdx) {
   let lastIdx = -1;
   for (let i = 0; i < rows.length; i++) {
@@ -146,25 +132,19 @@ function countUntilLastVehicle(rows, colIdx) {
   }
   return lastIdx + 1;
 }
-
 async function loadData() {
   const res = await fetch(API_URL);
   const data = await res.json();
   let usedBags = 0, outTons = 0, portKg = 0, scaleKg = 0;
-  
   data.outbound.forEach(r => {
     usedBags += Number(r[5] || 0);
     outTons += Number(r[8] || 0);
   });
-
   data.inbound.forEach(r => {
     portKg += Number(r[4] || 0);
     scaleKg += Number(r[5] || 0);
   });
-  
   nextOutSeq = data.outbound.length + 1;
-  
-  document.getElementById('v_open').innerText = data.opening;
   document.getElementById('v_rem').innerText = data.opening - usedBags;
   document.getElementById('v_inCount').innerText = countUntilLastVehicle(data.inbound, 0);
   document.getElementById('v_outCount').innerText = countUntilLastVehicle(data.outbound, 1);
@@ -173,11 +153,9 @@ async function loadData() {
   document.getElementById('v_scaleTon').innerText = (scaleKg / 1000).toFixed(3);
   document.getElementById('v_diffTon').innerText = ((portKg - scaleKg) / 1000).toFixed(2);
 }
-
 async function saveData() {
   const type = document.getElementById('moveType').value;
   let row = [];
-  
   if (type === 'Inbound') {
     const portW = Number(document.getElementById('inPortW').value || 0);
     const scaleW = Number(document.getElementById('inScaleW').value || 0);
@@ -186,3 +164,14 @@ async function saveData() {
       document.getElementById('inRole').value,
       document.getElementById('inDriver').value,
       document.getElementById('inPhone').value,
+      portW,
+      scaleW,
+      portW - scaleW,
+      document.getElementById('inDate').value
+    ];
+    document.getElementById('btn_saveIn').innerText = "...";
+  } else {
+    row = [
+      nextOutSeq,
+      document.getElementById('outVeh').value,
+      document.getElementById('outDriver').value,
