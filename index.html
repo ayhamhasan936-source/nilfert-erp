@@ -16,7 +16,7 @@
   .card .val { font-size: 1.6rem; font-weight: bold; color: var(--primary); }
   .status-ok { color: var(--green) !important; }
   .form-section { background: var(--card); padding: 20px; border-radius: 10px; margin-top: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
   input, select, button.submit { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
   button.submit { background: var(--green); color: #fff; border: none; font-weight: bold; cursor: pointer; }
   button.submit:hover { opacity: 0.9; }
@@ -38,7 +38,7 @@
   <div class="card"><h3 id="t_rem">الرصيد المتبقي بالمستودع</h3><div class="val" id="v_rem">...</div></div>
   <div class="card"><h3 id="t_inCount">عدد الآليات الداخلة</h3><div class="val" id="v_inCount">...</div></div>
   <div class="card"><h3 id="t_outCount">عدد الآليات الخارجة</h3><div class="val" id="v_outCount">...</div></div>
-  <div class="card"><h3 id="t_outTon">كمية خارجة من الشركة (طن)</h3><div class="val" id="v_outTon">...</div></div>
+  <div class="card"><h3 id="t_outTon">إجمالي وزن المرفأ (طن)</h3><div class="val" id="v_outTon">...</div></div>
 </div>
 
 <div class="form-section">
@@ -48,11 +48,12 @@
       <option value="Inbound" id="opt_in">حركة دخول آلية</option>
       <option value="Outbound" id="opt_out">حركة خروج آلية</option>
     </select>
-    <input type="date" id="mDate">
     <input type="text" id="mVeh" placeholder="رقم الآلية">
+    <input type="text" id="mRole" placeholder="رقم مكتب الدور">
     <input type="text" id="mDriver" placeholder="اسم السائق">
-    <input type="number" step="0.01" id="mBags" placeholder="عدد الأكياس / طن قوارة">
-    <input type="number" step="0.01" id="mTon" placeholder="الكمية بالطن">
+    <input type="text" id="mPhone" placeholder="رقم الهاتف">
+    <input type="number" step="0.01" id="mPortW" placeholder="وزن المرفأ">
+    <input type="number" step="0.01" id="mScaleW" placeholder="وزن القبان">
     <button class="submit" onclick="saveData()" id="btn_save">حفظ الحركة</button>
   </div>
 </div>
@@ -66,17 +67,19 @@ const dict = {
     subTitle: "نظام إدارة حركة الآليات ومخزون أكياس التعبئة", langBtn: "Türkçe 🇹🇷",
     t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ", t_open: "الرصيد الافتتاحي (كيس)",
     t_rem: "الرصيد المتبقي بالمستودع", t_inCount: "عدد الآليات الداخلة", t_outCount: "عدد الآليات الخارجة",
-    t_outTon: "كمية خارجة من الشركة (طن)", t_addTitle: "إدخال حركة يومية جديدة",
+    t_outTon: "إجمالي وزن المرفأ (طن)", t_addTitle: "إدخال حركة يومية جديدة",
     opt_in: "حركة دخول آلية", opt_out: "حركة خروج آلية", btn_save: "حفظ الحركة",
-    p_veh: "رقم الآلية", p_drv: "اسم السائق", p_bags: "عدد الأكياس / طن قوارة", p_ton: "الكمية بالطن"
+    p_veh: "رقم الآلية", p_role: "رقم مكتب الدور", p_drv: "اسم السائق",
+    p_phone: "رقم الهاتف", p_port: "وزن المرفأ", p_scale: "وزن القبان"
   },
   tr: {
     subTitle: "Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi", langBtn: "العربية 🇸🇾",
     t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli", t_open: "Açılış Bakiyesi (Çuval)",
     t_rem: "Depoda Kalan Bakiye", t_inCount: "Giren Araç Sayısı", t_outCount: "Çıkan Araç Sayısı",
-    t_outTon: "Şirketten Çıkan Miktar (Ton)", t_addTitle: "Yeni Günlük Hareket Girişi",
+    t_outTon: "Toplam Liman Ağırlığı (Ton)", t_addTitle: "Yeni Günlük Hareket Girişi",
     opt_in: "Araç Giriş Hareketi", opt_out: "Araç Çıkış Hareketi", btn_save: "Hareketi Kaydet",
-    p_veh: "Araç Plakası", p_drv: "Sürücü Adı", p_bags: "Çuval Sayısı / Ton", p_ton: "Miktar (Ton)"
+    p_veh: "Araç Plakası", p_role: "Sıra Ofis No", p_drv: "Sürücü Adı",
+    p_phone: "Telefon No", p_port: "Liman Ağırlığı", p_scale: "Kantar Ağırlığı"
   }
 };
 
@@ -86,32 +89,49 @@ function toggleLang() {
   const d = dict[lang];
   for (let k in d) { if(document.getElementById(k)) document.getElementById(k).innerText = d[k]; }
   document.getElementById('mVeh').placeholder = d.p_veh;
+  document.getElementById('mRole').placeholder = d.p_role;
   document.getElementById('mDriver').placeholder = d.p_drv;
-  document.getElementById('mBags').placeholder = d.p_bags;
-  document.getElementById('mTon').placeholder = d.p_ton;
+  document.getElementById('mPhone').placeholder = d.p_phone;
+  document.getElementById('mPortW').placeholder = d.p_port;
+  document.getElementById('mScaleW').placeholder = d.p_scale;
+}
+
+function countUntilLastVehicle(rows) {
+  let lastIdx = -1;
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i][0] !== "" && rows[i][0] !== null && rows[i][0] !== undefined) {
+      lastIdx = i;
+    }
+  }
+  return lastIdx + 1;
 }
 
 async function loadData() {
   const res = await fetch(API_URL);
   const data = await res.json();
-  let usedBags = 0, outTons = 0;
-  data.outbound.forEach(r => { usedBags += Number(r[3]||0); outTons += Number(r[4]||0); });
+  let portTons = 0;
+  data.outbound.forEach(r => { portTons += Number(r[4] || 0); }); // العمود E هو وزن المرفأ
   
   document.getElementById('v_open').innerText = data.opening;
-  document.getElementById('v_rem').innerText = data.opening - usedBags;
-  document.getElementById('v_inCount').innerText = data.inbound.length;
-  document.getElementById('v_outCount').innerText = data.outbound.length;
-  document.getElementById('v_outTon').innerText = outTons.toFixed(2);
+  document.getElementById('v_rem').innerText = data.opening;
+  document.getElementById('v_inCount').innerText = countUntilLastVehicle(data.inbound);
+  document.getElementById('v_outCount').innerText = countUntilLastVehicle(data.outbound);
+  document.getElementById('v_outTon').innerText = (portTons / 1000).toFixed(2);
 }
 
 async function saveData() {
   const type = document.getElementById('moveType').value;
+  const portW = Number(document.getElementById('mPortW').value || 0);
+  const scaleW = Number(document.getElementById('mScaleW').value || 0);
+  const diffW = portW - scaleW; // حساب فرق الوزن تلقائياً للعمود G
   const row = [
-    document.getElementById('mDate').value,
     document.getElementById('mVeh').value,
+    document.getElementById('mRole').value,
     document.getElementById('mDriver').value,
-    Number(document.getElementById('mBags').value || 0),
-    Number(document.getElementById('mTon').value || 0)
+    document.getElementById('mPhone').value,
+    portW,
+    scaleW,
+    diffW
   ];
   document.getElementById('btn_save').innerText = "...";
   await fetch(API_URL, { method: 'POST', body: JSON.stringify({type, row}) });
