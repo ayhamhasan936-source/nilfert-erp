@@ -26,10 +26,7 @@
 </head>
 <body>
 <div class="header">
-  <div>
-    <h1>NILFERT AGRO TRADING LLC</h1>
-    <small id="subTitle">نظام إدارة حركة الآليات ومخزون أكياس التعبئة</small>
-  </div>
+  <div><h1>NILFERT AGRO TRADING LLC</h1><small id="subTitle">نظام إدارة حركة الآليات ومخزون أكياس التعبئة</small></div>
   <button class="lang-btn" onclick="toggleLang()" id="langBtn">Türkçe 🇹🇷</button>
 </div>
 <div class="grid">
@@ -74,38 +71,15 @@
 </div>
 <script>
 const API_URL = "ضع_الرابط_هنا";
-let lang = 'ar';
-let nextOutSeq = 1;
+let lang = 'ar', nextOutSeq = 1;
 const dict = {
-  ar: {
-    subTitle: "نظام إدارة حركة الآليات ومخزون أكياس التعبئة", langBtn: "Türkçe 🇹🇷",
-    t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ",
-    t_rem: "الرصيد المتبقي بالمستودع من أكياس التعبئة", t_inCount: "عدد الآليات الداخلة إلى الشركة",
-    t_outCount: "عدد الآليات الخارجة من الشركة", t_outTon: "كمية خارجة من الشركة (طن)",
-    t_portTon: "كمية داخلة من المرفأ (طن)", t_scaleTon: "كمية داخلة من القبان (طن)", t_diffTon: "فرق الوزن (طن)",
-    t_addTitle: "إدخال حركة يومية جديدة", opt_in: "حركة دخول آلية جديدة", opt_out: "حركة خروج آلية جديدة",
-    btn_saveIn: "حفظ حركة الدخول", btn_saveOut: "حفظ حركة الخروج",
-    p_veh: "رقم الآلية", p_role: "رقم مكتب الدور", p_drv: "اسم السائق", p_phone: "رقم الهاتف",
-    p_port: "وزن المرفأ (كغ)", p_scale: "وزن القبان (كغ)",
-    p_bags: "عدد الأكياس", p_dest: "الوجهة", p_merch: "اسم التاجر", p_ton: "الوزن (طن)"
-  },
-  tr: {
-    subTitle: "Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi", langBtn: "العربية 🇸🇾",
-    t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli",
-    t_rem: "Depoda Kalan Ambalaj Çuvalı", t_inCount: "Şirkete Giren Araç Sayısı",
-    t_outCount: "Şirketten Çıkan Araç Sayısı", t_outTon: "Şirketten Çıkan Miktar (Ton)",
-    t_portTon: "Limandan Gelen Miktar (Ton)", t_scaleTon: "Kantardan Gelen Miktar (Ton)", t_diffTon: "Ağırlık Farkı (Ton)",
-    t_addTitle: "Yeni Günlük Hareket Girişi", opt_in: "Yeni Araç Giriş Hareketi", opt_out: "Yeni Araç Çıkış Hareketi",
-    btn_saveIn: "Giriş Hareketini Kaydet", btn_saveOut: "Çıkış Hareketini Kaydet",
-    p_veh: "Araç Plakası", p_role: "Sıra Ofis No", p_drv: "Sürücü Adı", p_phone: "Telefon No",
-    p_port: "Liman Ağırlığı (kg)", p_scale: "Kantar Ağırlığı (kg)",
-    p_bags: "Çuval Sayısı", p_dest: "Varış Yeri", p_merch: "Tüccar Adı", p_ton: "Ağırlık (Ton)"
-  }
+  ar: { subTitle: "نظام إدارة حركة الآليات ومخزون أكياس التعبئة", langBtn: "Türkçe 🇹🇷", t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ", t_rem: "الرصيد المتبقي بالمستودع من أكياس التعبئة", t_inCount: "عدد الآليات الداخلة إلى الشركة", t_outCount: "عدد الآليات الخارجة من الشركة", t_outTon: "كمية خارجة من الشركة (طن)", t_portTon: "كمية داخلة من المرفأ (طن)", t_scaleTon: "كمية داخلة من القبان (طن)", t_diffTon: "فرق الوزن (طن)", t_addTitle: "إدخال حركة يومية جديدة", opt_in: "حركة دخول آلية جديدة", opt_out: "حركة خروج آلية جديدة", btn_saveIn: "حفظ حركة الدخول", btn_saveOut: "حفظ حركة الخروج", p_veh: "رقم الآلية", p_role: "رقم مكتب الدور", p_drv: "اسم السائق", p_phone: "رقم الهاتف", p_port: "وزن المرفأ (كغ)", p_scale: "وزن القبان (كغ)", p_bags: "عدد الأكياس", p_dest: "الوجهة", p_merch: "اسم التاجر", p_ton: "الوزن (طن)" },
+  tr: { subTitle: "Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi", langBtn: "العربية 🇸🇾", t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli", t_rem: "Depoda Kalan Ambalaj Çuvalı", t_inCount: "Şirkete Giren Araç Sayısı", t_outCount: "Şirketten Çıkan Araç Sayısı", t_outTon: "Şirketten Çıkan Miktar (Ton)", t_portTon: "Limandan Gelen Miktar (Ton)", t_scaleTon: "Kantardan Gelen Miktar (Ton)", t_diffTon: "Ağırlık Farkı (Ton)", t_addTitle: "Yeni Günlük Hareket Girişi", opt_in: "Yeni Araç Giriş Hareketi", opt_out: "Yeni Araç Çıkış Hareketi", btn_saveIn: "Giriş Hareketini Kaydet", btn_saveOut: "Çıkış Hareketini Kaydet", p_veh: "Araç Plakası", p_role: "Sıra Ofis No", p_drv: "Sürücü Adı", p_phone: "Telefon No", p_port: "Liman Ağırlığı (kg)", p_scale: "Kantar Ağırlığı (kg)", p_bags: "Çuval Sayısı", p_dest: "Varış Yeri", p_merch: "Tüccar Adı", p_ton: "Ağırlık (Ton)" }
 };
 function switchForm() {
-  const type = document.getElementById('moveType').value;
-  document.getElementById('inboundFields').classList.toggle('hidden', type !== 'Inbound');
-  document.getElementById('outboundFields').classList.toggle('hidden', type !== 'Outbound');
+  const t = document.getElementById('moveType').value;
+  document.getElementById('inboundFields').classList.toggle('hidden', t !== 'Inbound');
+  document.getElementById('outboundFields').classList.toggle('hidden', t !== 'Outbound');
 }
 function toggleLang() {
   lang = lang === 'ar' ? 'tr' : 'ar';
@@ -115,62 +89,37 @@ function toggleLang() {
   ['inVeh', 'outVeh'].forEach(id => document.getElementById(id).placeholder = d.p_veh);
   ['inDriver', 'outDriver'].forEach(id => document.getElementById(id).placeholder = d.p_drv);
   ['inPhone', 'outPhone'].forEach(id => document.getElementById(id).placeholder = d.p_phone);
-  document.getElementById('inRole').placeholder = d.p_role;
-  document.getElementById('inPortW').placeholder = d.p_port;
-  document.getElementById('inScaleW').placeholder = d.p_scale;
-  document.getElementById('outBags').placeholder = d.p_bags;
-  document.getElementById('outDest').placeholder = d.p_dest;
-  document.getElementById('outMerchant').placeholder = d.p_merch;
+  document.getElementById('inRole').placeholder = d.p_role; document.getElementById('inPortW').placeholder = d.p_port;
+  document.getElementById('inScaleW').placeholder = d.p_scale; document.getElementById('outBags').placeholder = d.p_bags;
+  document.getElementById('outDest').placeholder = d.p_dest; document.getElementById('outMerchant').placeholder = d.p_merch;
   document.getElementById('outTon').placeholder = d.p_ton;
 }
-function countValidVehicles(rows, colIdx) {
-  let count = 0;
-  for (let i = 0; i < rows.length; i++) {
-    let val = String(rows[i][colIdx] || "").trim();
-    if (val !== "" && !val.includes("المجموع") && !val.includes("الإجمالي") && !val.includes("عدد")) {
-      count = i + 1;
-    }
-  }
-  return count;
+function countUntilLast(rows, colIdx) {
+  let last = -1;
+  for (let i = 0; i < rows.length; i++) { if (rows[i][colIdx] !== "" && rows[i][colIdx] !== null) last = i; }
+  return last + 1;
 }
 async function loadData() {
-  const res = await fetch(API_URL);
-  const data = await res.json();
+  const res = await fetch(API_URL); const data = await res.json();
   let outTons = 0, portKg = 0, scaleKg = 0, diffKg = 0;
   data.outbound.forEach(r => { outTons += Number(r[8] || 0); });
-  data.inbound.forEach(r => {
-    portKg += Number(r[4] || 0);
-    scaleKg += Number(r[5] || 0);
-    diffKg += Number(r[6] || 0);
-  });
+  data.inbound.forEach(r => { portKg += Number(r[4] || 0); scaleKg += Number(r[5] || 0); diffKg += Number(r[6] || 0); });
   nextOutSeq = data.outbound.length + 1;
   document.getElementById('v_rem').innerText = data.opening;
-  document.getElementById('v_inCount').innerText = countValidVehicles(data.inbound, 0);
-  document.getElementById('v_outCount').innerText = countValidVehicles(data.outbound, 1);
+  document.getElementById('v_inCount').innerText = countUntilLast(data.inbound, 0) - 2;
+  document.getElementById('v_outCount').innerText = countUntilLast(data.outbound, 1);
   document.getElementById('v_outTon').innerText = outTons.toFixed(1);
   document.getElementById('v_portTon').innerText = (portKg / 1000).toFixed(3);
   document.getElementById('v_scaleTon').innerText = (scaleKg / 1000).toFixed(3);
   document.getElementById('v_diffTon').innerText = (diffKg / 1000).toFixed(2);
 }
 async function saveData() {
-  const type = document.getElementById('moveType').value;
-  let row = [];
+  const type = document.getElementById('moveType').value; let row = [];
   if (type === 'Inbound') {
-    const portW = Number(document.getElementById('inPortW').value || 0);
-    const scaleW = Number(document.getElementById('inScaleW').value || 0);
-    row = [
-      document.getElementById('inVeh').value,
-      document.getElementById('inRole').value,
-      document.getElementById('inDriver').value,
-      document.getElementById('inPhone').value,
-      portW,
-      scaleW,
-      portW - scaleW,
-      document.getElementById('inDate').value
-    ];
+    const p = Number(document.getElementById('inPortW').value || 0), s = Number(document.getElementById('inScaleW').value || 0);
+    row = [document.getElementById('inVeh').value, document.getElementById('inRole').value, document.getElementById('inDriver').value, document.getElementById('inPhone').value, p, s, p - s, document.getElementById('inDate').value];
     document.getElementById('btn_saveIn').innerText = "...";
   } else {
-    row = [
-      nextOutSeq,
-      document.getElementById('outVeh').value,
-      document.getElementById('outDriver').value,
+    row = [nextOutSeq, document.getElementById('outVeh').value, document.getElementById('outDriver').value, document.getElementById('outPhone').value, document.getElementById('outDate').value, Number(document.getElementById('outBags').value || 0), document.getElementById('outDest').value, document.getElementById('outMerchant').value, Number(document.getElementById('outTon').value || 0)];
+    document.getElementById('btn_saveOut').innerText = "...";
+  }
