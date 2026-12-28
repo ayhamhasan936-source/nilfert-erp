@@ -73,7 +73,7 @@
   </div>
 </div>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycby6BPHiO5lPI0W7ffhg7Qx2F6lsYyqsGyI89pm75nLnrJk9idpkw6G0mqLDMjKnVwoihA/exec";
+const API_URL = "ضع_الرابط_هنا";
 let lang = 'ar';
 let nextOutSeq = 1;
 const dict = {
@@ -123,35 +123,34 @@ function toggleLang() {
   document.getElementById('outMerchant').placeholder = d.p_merch;
   document.getElementById('outTon').placeholder = d.p_ton;
 }
-function countUntilLastVehicle(rows, colIdx) {
-  let lastIdx = -1;
+function countValidVehicles(rows, colIdx) {
+  let count = 0;
   for (let i = 0; i < rows.length; i++) {
-    if (rows[i][colIdx] !== "" && rows[i][colIdx] !== null && rows[i][colIdx] !== undefined) {
-      lastIdx = i;
+    let val = String(rows[i][colIdx] || "").trim();
+    if (val !== "" && !val.includes("المجموع") && !val.includes("الإجمالي") && !val.includes("عدد")) {
+      count = i + 1;
     }
   }
-  return lastIdx + 1;
+  return count;
 }
 async function loadData() {
   const res = await fetch(API_URL);
   const data = await res.json();
-  let usedBags = 0, outTons = 0, portKg = 0, scaleKg = 0;
-  data.outbound.forEach(r => {
-    usedBags += Number(r[5] || 0);
-    outTons += Number(r[8] || 0);
-  });
+  let outTons = 0, portKg = 0, scaleKg = 0, diffKg = 0;
+  data.outbound.forEach(r => { outTons += Number(r[8] || 0); });
   data.inbound.forEach(r => {
     portKg += Number(r[4] || 0);
     scaleKg += Number(r[5] || 0);
+    diffKg += Number(r[6] || 0);
   });
   nextOutSeq = data.outbound.length + 1;
-  document.getElementById('v_rem').innerText = data.opening - usedBags;
-  document.getElementById('v_inCount').innerText = countUntilLastVehicle(data.inbound, 0);
-  document.getElementById('v_outCount').innerText = countUntilLastVehicle(data.outbound, 1);
+  document.getElementById('v_rem').innerText = data.opening;
+  document.getElementById('v_inCount').innerText = countValidVehicles(data.inbound, 0);
+  document.getElementById('v_outCount').innerText = countValidVehicles(data.outbound, 1);
   document.getElementById('v_outTon').innerText = outTons.toFixed(1);
   document.getElementById('v_portTon').innerText = (portKg / 1000).toFixed(3);
   document.getElementById('v_scaleTon').innerText = (scaleKg / 1000).toFixed(3);
-  document.getElementById('v_diffTon').innerText = ((portKg - scaleKg) / 1000).toFixed(2);
+  document.getElementById('v_diffTon').innerText = (diffKg / 1000).toFixed(2);
 }
 async function saveData() {
   const type = document.getElementById('moveType').value;
@@ -175,20 +174,3 @@ async function saveData() {
       nextOutSeq,
       document.getElementById('outVeh').value,
       document.getElementById('outDriver').value,
-document.getElementById('outPhone').value,
-      document.getElementById('outDate').value,
-      Number(document.getElementById('outBags').value || 0),
-      document.getElementById('outDest').value,
-      document.getElementById('outMerchant').value,
-      Number(document.getElementById('outTon').value || 0)
-    ];
-    document.getElementById('btn_saveOut').innerText = "...";
-  }
-  await fetch(API_URL, { method: 'POST', body: JSON.stringify({type, row}) });
-  alert(lang === 'ar' ? "تم الحفظ بنجاح!" : "Başarıyla kaydedildi!");
-  location.reload();
-}
-loadData();
-</script>
-</body>
-</html>
