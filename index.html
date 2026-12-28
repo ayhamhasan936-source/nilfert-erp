@@ -38,22 +38,20 @@
   <div class="card"><h3 id="t_rem">الرصيد المتبقي بالمستودع</h3><div class="val" id="v_rem">...</div></div>
   <div class="card"><h3 id="t_inCount">عدد الآليات الداخلة</h3><div class="val" id="v_inCount">...</div></div>
   <div class="card"><h3 id="t_outCount">عدد الآليات الخارجة</h3><div class="val" id="v_outCount">...</div></div>
-  <div class="card"><h3 id="t_outTon">إجمالي وزن المرفأ (طن)</h3><div class="val" id="v_outTon">...</div></div>
+  <div class="card"><h3 id="t_outTon">كمية خارجة من الشركة (طن)</h3><div class="val" id="v_outTon">...</div></div>
 </div>
 
 <div class="form-section">
-  <h3 id="t_addTitle">إدخال حركة يومية جديدة</h3>
+  <h3 id="t_addTitle">إدخال حركة خروج آلية جديدة</h3>
   <div class="form-grid">
-    <select id="moveType">
-      <option value="Inbound" id="opt_in">حركة دخول آلية</option>
-      <option value="Outbound" id="opt_out">حركة خروج آلية</option>
-    </select>
     <input type="text" id="mVeh" placeholder="رقم الآلية">
-    <input type="text" id="mRole" placeholder="رقم مكتب الدور">
     <input type="text" id="mDriver" placeholder="اسم السائق">
     <input type="text" id="mPhone" placeholder="رقم الهاتف">
-    <input type="number" step="0.01" id="mPortW" placeholder="وزن المرفأ">
-    <input type="number" step="0.01" id="mScaleW" placeholder="وزن القبان">
+    <input type="date" id="mDate">
+    <input type="number" id="mBags" placeholder="عدد الأكياس">
+    <input type="text" id="mDest" placeholder="الوجهة">
+    <input type="text" id="mMerchant" placeholder="اسم التاجر">
+    <input type="number" step="0.01" id="mTon" placeholder="الوزن (طن)">
     <button class="submit" onclick="saveData()" id="btn_save">حفظ الحركة</button>
   </div>
 </div>
@@ -61,25 +59,24 @@
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycby6BPHiO5lPI0W7ffhg7Qx2F6lsYyqsGyI89pm75nLnrJk9idpkw6G0mqLDMjKnVwoihA/exec";
 let lang = 'ar';
+let nextSeq = 1;
 
 const dict = {
   ar: {
     subTitle: "نظام إدارة حركة الآليات ومخزون أكياس التعبئة", langBtn: "Türkçe 🇹🇷",
     t_status: "حالة المخزون الحالية", v_status: "المخزون كافٍ", t_open: "الرصيد الافتتاحي (كيس)",
     t_rem: "الرصيد المتبقي بالمستودع", t_inCount: "عدد الآليات الداخلة", t_outCount: "عدد الآليات الخارجة",
-    t_outTon: "إجمالي وزن المرفأ (طن)", t_addTitle: "إدخال حركة يومية جديدة",
-    opt_in: "حركة دخول آلية", opt_out: "حركة خروج آلية", btn_save: "حفظ الحركة",
-    p_veh: "رقم الآلية", p_role: "رقم مكتب الدور", p_drv: "اسم السائق",
-    p_phone: "رقم الهاتف", p_port: "وزن المرفأ", p_scale: "وزن القبان"
+    t_outTon: "كمية خارجة من الشركة (طن)", t_addTitle: "إدخال حركة خروج آلية جديدة", btn_save: "حفظ الحركة",
+    p_veh: "رقم الآلية", p_drv: "اسم السائق", p_phone: "رقم الهاتف",
+    p_bags: "عدد الأكياس", p_dest: "الوجهة", p_merch: "اسم التاجر", p_ton: "الوزن (طن)"
   },
   tr: {
     subTitle: "Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi", langBtn: "العربية 🇸🇾",
     t_status: "Mevcut Stok Durumu", v_status: "Stok Yeterli", t_open: "Açılış Bakiyesi (Çuval)",
     t_rem: "Depoda Kalan Bakiye", t_inCount: "Giren Araç Sayısı", t_outCount: "Çıkan Araç Sayısı",
-    t_outTon: "Toplam Liman Ağırlığı (Ton)", t_addTitle: "Yeni Günlük Hareket Girişi",
-    opt_in: "Araç Giriş Hareketi", opt_out: "Araç Çıkış Hareketi", btn_save: "Hareketi Kaydet",
-    p_veh: "Araç Plakası", p_role: "Sıra Ofis No", p_drv: "Sürücü Adı",
-    p_phone: "Telefon No", p_port: "Liman Ağırlığı", p_scale: "Kantar Ağırlığı"
+    t_outTon: "Şirketten Çıkan Miktar (Ton)", t_addTitle: "Yeni Araç Çıkış Hareketi", btn_save: "Hareketi Kaydet",
+    p_veh: "Araç Plakası", p_drv: "Sürücü Adı", p_phone: "Telefon No",
+    p_bags: "Çuval Sayısı", p_dest: "Varış Yeri", p_merch: "Tüccar Adı", p_ton: "Ağırlık (Ton)"
   }
 };
 
@@ -89,17 +86,19 @@ function toggleLang() {
   const d = dict[lang];
   for (let k in d) { if(document.getElementById(k)) document.getElementById(k).innerText = d[k]; }
   document.getElementById('mVeh').placeholder = d.p_veh;
-  document.getElementById('mRole').placeholder = d.p_role;
   document.getElementById('mDriver').placeholder = d.p_drv;
   document.getElementById('mPhone').placeholder = d.p_phone;
-  document.getElementById('mPortW').placeholder = d.p_port;
-  document.getElementById('mScaleW').placeholder = d.p_scale;
+  document.getElementById('mBags').placeholder = d.p_bags;
+  document.getElementById('mDest').placeholder = d.p_dest;
+  document.getElementById('mMerchant').placeholder = d.p_merch;
+  document.getElementById('mTon').placeholder = d.p_ton;
 }
 
-function countUntilLastVehicle(rows) {
+// دالة تحسب العدد حتى آخر آلية مسجلة في العمود المحدد متجاوزة الفراغات الوسطية
+function countUntilLastVehicle(rows, colIdx) {
   let lastIdx = -1;
   for (let i = 0; i < rows.length; i++) {
-    if (rows[i][0] !== "" && rows[i][0] !== null && rows[i][0] !== undefined) {
+    if (rows[i][colIdx] !== "" && rows[i][colIdx] !== null && rows[i][colIdx] !== undefined) {
       lastIdx = i;
     }
   }
@@ -109,32 +108,36 @@ function countUntilLastVehicle(rows) {
 async function loadData() {
   const res = await fetch(API_URL);
   const data = await res.json();
-  let portTons = 0;
-  data.outbound.forEach(r => { portTons += Number(r[4] || 0); }); // العمود E هو وزن المرفأ
+  let usedBags = 0, outTons = 0;
+  
+  data.outbound.forEach(r => {
+    usedBags += Number(r[5] || 0); // العمود F: عدد الأكياس
+    outTons += Number(r[8] || 0);  // العمود I: الوزن (طن)
+  });
+  
+  nextSeq = data.outbound.length + 1;
   
   document.getElementById('v_open').innerText = data.opening;
-  document.getElementById('v_rem').innerText = data.opening;
-  document.getElementById('v_inCount').innerText = countUntilLastVehicle(data.inbound);
-  document.getElementById('v_outCount').innerText = countUntilLastVehicle(data.outbound);
-  document.getElementById('v_outTon').innerText = (portTons / 1000).toFixed(2);
+  document.getElementById('v_rem').innerText = data.opening - usedBags;
+  document.getElementById('v_inCount').innerText = countUntilLastVehicle(data.inbound, 0);   // العمود A في Inbound
+  document.getElementById('v_outCount').innerText = countUntilLastVehicle(data.outbound, 1); // العمود B في Outbound
+  document.getElementById('v_outTon').innerText = outTons.toFixed(2);
 }
 
 async function saveData() {
-  const type = document.getElementById('moveType').value;
-  const portW = Number(document.getElementById('mPortW').value || 0);
-  const scaleW = Number(document.getElementById('mScaleW').value || 0);
-  const diffW = portW - scaleW; // حساب فرق الوزن تلقائياً للعمود G
   const row = [
+    nextSeq,
     document.getElementById('mVeh').value,
-    document.getElementById('mRole').value,
     document.getElementById('mDriver').value,
     document.getElementById('mPhone').value,
-    portW,
-    scaleW,
-    diffW
+    document.getElementById('mDate').value,
+    Number(document.getElementById('mBags').value || 0),
+    document.getElementById('mDest').value,
+    document.getElementById('mMerchant').value,
+    Number(document.getElementById('mTon').value || 0)
   ];
   document.getElementById('btn_save').innerText = "...";
-  await fetch(API_URL, { method: 'POST', body: JSON.stringify({type, row}) });
+  await fetch(API_URL, { method: 'POST', body: JSON.stringify({type: "Outbound", row}) });
   alert(lang === 'ar' ? "تم الحفظ بنجاح!" : "Başarıyla kaydedildi!");
   location.reload();
 }
