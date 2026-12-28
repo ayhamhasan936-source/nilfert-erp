@@ -123,3 +123,11 @@ async function saveData() {
     row = [nextOutSeq, document.getElementById('outVeh').value, document.getElementById('outDriver').value, document.getElementById('outPhone').value, document.getElementById('outDate').value, Number(document.getElementById('outBags').value || 0), document.getElementById('outDest').value, document.getElementById('outMerchant').value, Number(document.getElementById('outTon').value || 0)];
     document.getElementById('btn_saveOut').innerText = "...";
   }
+await fetch(API_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({type, row}) });
+  alert(lang === 'ar' ? "تم الحفظ بنجاح!" : "Başarıyla kaydedildi!");
+  location.reload();
+}
+loadData();
+</script>
+</body>
+</html>
