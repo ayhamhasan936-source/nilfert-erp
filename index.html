@@ -144,3 +144,17 @@ function show(d) {
   st.className = 'card-val ' + (r > 10000 ? 'ok' : 'low');
   document.getElementById('inCount').innerText = Number(d.inCount || 0).toLocaleString('en-US');
   document.getElementById('outCount').innerText = Number(d.outCount || 0).toLocaleString('en-US');
+document.getElementById('outTon').innerText = Number(d.outTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
+  document.getElementById('portTon').innerText = Number(d.portTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
+  document.getElementById('scaleTon').innerText = Number(d.scaleTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
+  document.getElementById('diffTon').innerText = Number(d.diffTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
+  document.getElementById('footer').innerText = t.upd + new Date().toLocaleTimeString() + ' • NILFERT AGRO TRADING LLC';
+}
+
+function loadData() {
+  fetch(API_URL).then(r => r.json()).then(d => { cache = d; show(d); });
+}
+loadData();
+</script>
+</body>
+</html>
