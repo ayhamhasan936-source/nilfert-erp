@@ -9,17 +9,18 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
   body { background: #f0f4f8; padding: 15px; color: #0f172a; }
   .container { max-width: 1150px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #cbd5e1; }
-  .header { background: linear-gradient(135deg, #0b4a75, #0e5a8a); color: #fff; padding: 18px 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; border-bottom: 4px solid #38bdf8; }
-  .logo-box { background: #fff; padding: 8px 15px; border-radius: 10px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.2); min-width: 140px; }
-  .logo-title { font-size: 22px; font-weight: 800; color: #0b4a75; display: block; line-height: 1.1; margin-top: 2px; }
-  .logo-sub { font-size: 10px; font-weight: 800; color: #2e8b57; display: block; }
+  .header { background: linear-gradient(135deg, #0b4a75, #0e5a8a); color: #fff; padding: 18px 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; border-bottom: 4px solid #f59e0b; }
+  .logo-box { background: linear-gradient(145deg, #ffffff, #f1f5f9); padding: 10px 16px; border-radius: 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.25); border: 2px solid #eab308; min-width: 155px; }
+  .logo-title { font-size: 23px; font-weight: 800; color: #06373a; display: block; line-height: 1.1; margin-top: 4px; letter-spacing: 0.5px; }
+  .logo-sub { font-size: 9.5px; font-weight: 800; color: #0f766e; display: block; letter-spacing: 0.4px; }
   .title-box { text-align: center; flex: 1; }
   .title-box h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
   .title-box p { font-size: 13px; color: #e0f2fe; margin-bottom: 6px; }
   .badge { background: rgba(255,255,255,0.15); padding: 3px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; color: #bae6fd; display: inline-block; }
-  .actions { display: flex; flex-direction: column; gap: 8px; }
-  .btn-lang { background: #e11d48; color: #fff; border: 2px solid #fecdd3; padding: 6px 15px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .btn-refresh { background: #1d4ed8; color: #fff; border: 2px solid #93c5fd; padding: 6px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .actions { display: flex; flex-direction: column; gap: 6px; }
+  .btn-lang { background: #e11d48; color: #fff; border: 2px solid #fecdd3; padding: 5px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-refresh { background: #1d4ed8; color: #fff; border: 2px solid #93c5fd; padding: 5px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-print { background: #059669; color: #fff; border: 2px solid #a7f3d0; padding: 5px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .grid { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
   .card { border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; text-align: center; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
   .card-head { padding: 10px; color: #fff; font-weight: 700; font-size: 14px; }
@@ -30,28 +31,64 @@
   .ok { color: #15803d; }
   .low { color: #b91c1c; }
   .footer { background: #f1f5f9; padding: 10px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #cbd5e1; }
+
+  @media print {
+    body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { box-shadow: none; border: 1px solid #94a3b8; max-width: 100%; }
+    .actions { display: none !important; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 15px; }
+    .card { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
+    <!-- شعار شركة نيلفرت الأصلي على اليمين -->
     <div class="logo-box">
-      <svg width="50" height="40" viewBox="0 0 100 80">
-        <path d="M15 70 V15 L52 55 V15" fill="none" stroke="#0b4a75" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M52 55 L85 15 V70" fill="none" stroke="#2e8b57" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M62 12 C75 5, 92 12, 85 26 C75 24, 65 20, 62 12 Z" fill="#4caf50"/>
+      <svg width="64" height="64" viewBox="0 0 120 120">
+        <defs>
+          <clipPath id="logoClip">
+            <rect x="10" y="10" width="100" height="100" rx="22" ry="22" />
+          </clipPath>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </linearGradient>
+          <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#15803d"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#logoClip)">
+          <!-- الخلفية الفيروزية العلوية (يسار ويمين) -->
+          <rect x="10" y="10" width="50" height="55" fill="#2dd4bf" />
+          <rect x="60" y="10" width="50" height="55" fill="#0d9488" />
+          <!-- القسم السفلي الأخضر والذهبي -->
+          <rect x="10" y="55" width="50" height="55" fill="url(#greenGrad)" />
+          <rect x="60" y="55" width="50" height="55" fill="url(#goldGrad)" />
+          <!-- خطوط الأوراق البيضاء -->
+          <path d="M10 32 Q35 32 60 52 Q85 32 110 32 L110 42 Q85 42 60 62 Q35 42 10 42 Z" fill="#ffffff" />
+          <!-- الساق والأوراق السفلية البيضاء -->
+          <path d="M10 48 Q45 55 56 110 L64 110 Q75 55 110 48 L110 58 Q80 65 64 110 L56 110 Q40 65 10 58 Z" fill="#ffffff" />
+        </g>
+        <!-- المعين البرتقالي الصغير أسفل اليسار -->
+        <polygon points="22,107 27,102 32,107 27,112" fill="#ea580c" />
       </svg>
       <span class="logo-title">NILFERT</span>
       <span class="logo-sub">AGRO TRADING LLC</span>
     </div>
+
     <div class="title-box">
       <h1 id="t_comp">شركة نيلفرت للتجارة الزراعية ذ.م.م</h1>
       <p id="t_addr">NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815</p>
       <span class="badge" id="t_sub">نظام إدارة حركة الآليات ومخزون أكياس التعبئة</span>
     </div>
+
     <div class="actions">
       <button class="btn-lang" id="langBtn" onclick="toggleLang()">Türkçe 🇹🇷</button>
       <button class="btn-refresh" id="refBtn" onclick="loadData()">🔄 تحديث البيانات</button>
+      <button class="btn-print" id="prtBtn" onclick="window.print()">🖨️ طباعة / PDF</button>
     </div>
   </div>
 
@@ -69,12 +106,12 @@
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxjAg75SMtRRsO5Zm1k6KMSbzRPZBfFaXmPai7CFbIb-XGUAh_QMswPZz0EU2R1lUr4-w/exec";
+const API_URL = "ضع_رابط_السكربت_الخاص_بك_هنا";
 let lang = 'ar', cache = null;
 
 const dict = {
-  ar: { dir:'rtl', langBtn:'Türkçe 🇹🇷', refBtn:'🔄 تحديث البيانات', comp:'شركة نيلفرت للتجارة الزراعية ذ.م.م', addr:'NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815', sub:'نظام إدارة حركة الآليات ومخزون أكياس التعبئة', rem:'الرصيد المتبقي بالمستودع من أكياس التعبئة', stat:'حالة المخزون الحالي من أكياس التعبئة', ok:'المخزون كافٍ', low:'المخزون منخفض!', in:'عدد الآليات الداخلة إلى الشركة', out:'عدد الآليات الخارجة من الشركة', outTon:'كمية خارجة من الشركة (طن)', port:'كمية داخلة من المرفأ (طن)', scale:'كمية داخلة من القبان (طن)', diff:'فرق الوزن (طن)', upd:'آخر تحديث: ' },
-  tr: { dir:'ltr', langBtn:'العربية 🇸🇾', refBtn:'🔄 Verileri Güncelle', comp:'NILFERT TARIM TİCARET LTD. ŞTİ.', addr:'NILFERT AGRO TRADING LLC | Halep - Aziziye - Latin Kilisesi Yanı | Tel: 0988652815', sub:'Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi', rem:'Depoda Kalan Çuval Stoğu (Adet)', stat:'Mevcut Ambalaj Çuvalı Stok Durumu', ok:'Stok Yeterli', low:'Stok Düşük!', in:'Şirkete Giren Araç Sayısı', out:'Şirketten Çıkan Araç Sayısı', outTon:'Şirketten Çıkan Miktar (Ton)', port:'Limandan Gelen Miktar (Ton)', scale:'Kantardan Gelen Miktar (Ton)', diff:'Ağırlık Farkı (Ton)', upd:'Son Güncelleme: ' }
+  ar: { dir:'rtl', langBtn:'Türkçe 🇹🇷', refBtn:'🔄 تحديث البيانات', prtBtn:'🖨️ طباعة / PDF', comp:'شركة نيلفرت للتجارة الزراعية ذ.م.م', addr:'NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815', sub:'نظام إدارة حركة الآليات ومخزون أكياس التعبئة', rem:'الرصيد المتبقي بالمستودع من أكياس التعبئة', stat:'حالة المخزون الحالي من أكياس التعبئة', ok:'المخزون كافٍ', low:'المخزون منخفض!', in:'عدد الآليات الداخلة إلى الشركة', out:'عدد الآليات الخارجة من الشركة', outTon:'كمية خارجة من الشركة (طن)', port:'كمية داخلة من المرفأ (طن)', scale:'كمية داخلة من القبان (طن)', diff:'فرق الوزن (طن)', upd:'آخر تحديث: ' },
+  tr: { dir:'ltr', langBtn:'العربية 🇸🇾', refBtn:'🔄 Verileri Güncelle', prtBtn:'🖨️ Yazdır / PDF', comp:'NILFERT TARIM TİCARET LTD. ŞTİ.', addr:'NILFERT AGRO TRADING LLC | Halep - Aziziye - Latin Kilisesi Yanı | Tel: 0988652815', sub:'Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi', rem:'Depoda Kalan Çuval Stoğu (Adet)', stat:'Mevcut Ambalaj Çuvalı Stok Durumu', ok:'Stok Yeterli', low:'Stok Düşük!', in:'Şirkete Giren Araç Sayısı', out:'Şirketten Çıkan Araç Sayısı', outTon:'Şirketten Çıkan Miktar (Ton)', port:'Limandan Gelen Miktar (Ton)', scale:'Kantardan Gelen Miktar (Ton)', diff:'Ağırlık Farkı (Ton)', upd:'Son Güncelleme: ' }
 };
 
 function toggleLang() {
@@ -83,6 +120,7 @@ function toggleLang() {
   document.getElementById('htmlTag').setAttribute('dir', t.dir);
   document.getElementById('langBtn').innerText = t.langBtn;
   document.getElementById('refBtn').innerText = t.refBtn;
+  document.getElementById('prtBtn').innerText = t.prtBtn;
   document.getElementById('t_comp').innerText = t.comp;
   document.getElementById('t_addr').innerText = t.addr;
   document.getElementById('t_sub').innerText = t.sub;
@@ -106,17 +144,3 @@ function show(d) {
   st.className = 'card-val ' + (r > 10000 ? 'ok' : 'low');
   document.getElementById('inCount').innerText = Number(d.inCount || 0).toLocaleString('en-US');
   document.getElementById('outCount').innerText = Number(d.outCount || 0).toLocaleString('en-US');
-  document.getElementById('outTon').innerText = Number(d.outTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
-  document.getElementById('portTon').innerText = Number(d.portTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
-  document.getElementById('scaleTon').innerText = Number(d.scaleTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
-  document.getElementById('diffTon').innerText = Number(d.diffTon || 0).toLocaleString('en-US', {maximumFractionDigits:3});
-  document.getElementById('footer').innerText = t.upd + new Date().toLocaleTimeString() + ' • NILFERT AGRO TRADING LLC';
-}
-
-function loadData() {
-  fetch(API_URL).then(r => r.json()).then(d => { cache = d; show(d); });
-}
-loadData();
-</script>
-</body>
-</html>
