@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlTag">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,11 +41,10 @@
             border: 1px solid var(--border-color);
         }
 
-        /* الترويسة الرئيسية المطابقة للإكسل */
         .main-header {
             background: linear-gradient(135deg, var(--primary-blue), var(--header-blue));
             color: white;
-            padding: 20px 25px;
+            padding: 18px 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -56,28 +55,30 @@
 
         .logo-box {
             background: white;
-            padding: 10px 18px;
-            border-radius: 10px;
+            padding: 10px 16px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            min-width: 140px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            min-width: 155px;
         }
 
         .logo-title {
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 800;
-            color: var(--primary-blue);
+            color: #0b4a75;
             letter-spacing: 1px;
             line-height: 1.1;
+            margin-top: 4px;
         }
 
         .logo-sub {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             color: #2e8b57;
+            letter-spacing: 0.5px;
         }
 
         .company-info {
@@ -86,7 +87,7 @@
         }
 
         .company-info h1 {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 800;
             margin-bottom: 5px;
         }
@@ -102,23 +103,48 @@
             background: rgba(255, 255, 255, 0.15);
             padding: 4px 18px;
             border-radius: 20px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             color: #bae6fd;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: #e11d48;
+            color: white;
+            border: 2px solid #fecdd3;
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .lang-btn:hover {
+            background: #be123c;
+            transform: scale(1.02);
         }
 
         .refresh-btn {
             background: #1d4ed8;
             color: white;
             border: 2px solid #93c5fd;
-            padding: 10px 18px;
+            padding: 8px 16px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
         }
 
@@ -134,7 +160,6 @@
             gap: 20px;
         }
 
-        /* الصف الأول: 3 بطاقات لمخزون الأكياس */
         .top-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -172,7 +197,6 @@
         .status-ok { color: #15803d; }
         .status-low { color: #b91c1c; }
 
-        /* الصف الثاني: الأقسام الثلاثة لحركة الآليات */
         .bottom-grid {
             display: grid;
             grid-template-columns: 1.4fr 1fr 1.4fr;
@@ -211,14 +235,14 @@
         }
 
         .sub-item {
-            border-left: 1px solid var(--border-color);
+            border-inline-end: 1px solid var(--border-color);
             text-align: center;
             display: flex;
             flex-direction: column;
         }
 
         .sub-item:last-child {
-            border-left: none;
+            border-inline-end: none;
         }
 
         .sub-label {
@@ -226,6 +250,7 @@
             font-size: 12px;
             font-weight: 700;
             color: white;
+            background: #1c7ed6;
             min-height: 44px;
             display: flex;
             align-items: center;
@@ -257,72 +282,56 @@
 <body>
 
 <div class="container">
-    <!-- الترويسة الزرقاء -->
     <header class="main-header">
         <div class="logo-box">
+            <svg width="56" height="44" viewBox="0 0 100 80" xmlns="http://w3.org">
+                <path d="M15 70 V15 L52 55 V15" fill="none" stroke="#0b4a75" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52 55 L85 15 V70" fill="none" stroke="#2e8b57" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M62 12 C75 5, 92 12, 85 26 C75 24, 65 20, 62 12 Z" fill="#4caf50"/>
+            </svg>
             <span class="logo-title">NILFERT</span>
             <span class="logo-sub">AGRO TRADING LLC</span>
         </div>
 
         <div class="company-info">
-            <h1>شركة نيلفرت للتجارة الزراعية ذ.م.م</h1>
-            <p>NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815</p>
-            <div class="system-badge">نظام إدارة حركة الآليات ومخزون أكياس التعبئة</div>
+            <h1 id="t_company">شركة نيلفرت للتجارة الزراعية ذ.م.م</h1>
+            <p id="t_address">NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815</p>
+            <div class="system-badge" id="t_subtitle">نظام إدارة حركة الآليات ومخزون أكياس التعبئة</div>
         </div>
 
-        <button class="refresh-btn" onclick="loadData()">
-            <span>🔄</span>
-            <span id="btnText">تحديث البيانات</span>
-        </button>
+        <div class="header-actions">
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">Türkçe 🇹🇷</button>
+            <button class="refresh-btn" onclick="loadData()">
+                <span>🔄</span>
+                <span id="btnText">تحديث البيانات</span>
+            </button>
+        </div>
     </header>
 
     <div class="dashboard-body">
-        <!-- القسم العلوي: أكياس التعبئة -->
         <div class="top-grid">
             <div class="stat-box">
-                <div class="stat-header bg-blue">الرصيد المتبقي بالمستودع (كيس)</div>
+                <div class="stat-header bg-blue" id="t_rem_lbl">الرصيد المتبقي بالمستودع (كيس)</div>
                 <div class="stat-value" id="rem">0</div>
             </div>
 
             <div class="stat-box">
-                <div class="stat-header bg-green">الأطنان التي تعبئها الأكياس الموجودة حالياً (طن)</div>
+                <div class="stat-header bg-green" id="t_bagsTon_lbl">الأطنان التي تعبئها الأكياس الموجودة حالياً (طن)</div>
                 <div class="stat-value" id="bagsTon">0</div>
             </div>
 
             <div class="stat-box">
-                <div class="stat-header bg-gray">حالة المخزون الحالية من أكياس التعبئة</div>
-                <div class="stat-value status-ok" id="stockStatus">جاري التحميل...</div>
+                <div class="stat-header bg-gray" id="t_status_lbl">حالة المخزون الحالية من أكياس التعبئة</div>
+                <div class="stat-value status-ok" id="stockStatus">...</div>
             </div>
         </div>
 
-        <!-- القسم السفلي: حركة الآليات -->
         <div class="bottom-grid">
-            <!-- 1. حركة دخول الآليات -->
             <div class="section-group">
-                <div class="section-title bg-blue">📥 حركة دخول الآليات</div>
+                <div class="section-title bg-blue" id="t_in_sec">📥 حركة دخول الآليات</div>
                 <div class="sub-cards-3">
                     <div class="sub-item">
-                        <div class="sub-label bg-sub-blue" style="background:#1c7ed6;">كمية داخلة من القبان (طن)</div>
+                        <div class="sub-label" id="t_scale_lbl">كمية داخلة من القبان (طن)</div>
                         <div class="sub-num" id="scaleTon">0</div>
                     </div>
                     <div class="sub-item">
-                        <div class="sub-label bg-sub-blue" style="background:#1c7ed6;">كمية داخلة من المرفأ (طن)</div>
-                        <div class="sub-num" id="portTon">0</div>
-                    </div>
-                    <div class="sub-item">
-                        <div class="sub-label bg-sub-blue" style="background:#1c7ed6;">فرق الوزن (طن)</div>
-                        <div class="sub-num" id="diffTon">0</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. عدد الآليات -->
-            <div class="section-group">
-                <div class="section-title bg-blue">🚛 إحصائية الآليات</div>
-                <div class="sub-cards-2">
-                    <div class="sub-item">
-                        <div class="sub-label" style="background:#1c7ed6;">عدد الآليات الداخلة إلى الشركة</div>
-                        <div class="sub-num" id="inCount">0</div>
-                    </div>
-                    <div class="sub-item">
-                        <div class="sub-label" style="background:#1c7ed6;">عدد الآليات الخارجة من الشركة</div>
