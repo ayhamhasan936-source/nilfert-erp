@@ -94,7 +94,8 @@
 
   <div class="grid">
     <div class="card"><div class="card-head blue" id="l_rem">الرصيد المتبقي بالمستودع من أكياس التعبئة</div><div class="card-val" id="rem">0</div></div>
-    <div class="card"><div class="card-head gray" id="l_stat">حالة المخزون الحالي من أكياس التعبئة</div><div class="card-val ok" id="stat">...</div></div>
+ <div class="card"><div class="card-head blue" id="l_bh">الكمية المتبقية في الباخرة BH.mountain (طن)</div><div class="card-val" id="bhMountain">...</div></div>
+   <div class="card"><div class="card-head gray" id="l_stat">حالة المخزون الحالي من أكياس التعبئة</div><div class="card-val ok" id="stat">...</div></div>
     <div class="card"><div class="card-head green" id="l_in">عدد الآليات الداخلة إلى الشركة</div><div class="card-val" id="inCount">0</div></div>
     <div class="card"><div class="card-head green" id="l_out">عدد الآليات الخارجة من الشركة</div><div class="card-val" id="outCount">0</div></div>
     <div class="card"><div class="card-head blue" id="l_outTon">كمية خارجة من الشركة (طن)</div><div class="card-val" id="outTon">0</div></div>
@@ -110,8 +111,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxjAg75SMtRRsO5Zm1k6KMS
 let lang = 'ar', cache = null;
 
 const dict = {
-  ar: { dir:'rtl', langBtn:'Türkçe 🇹🇷', refBtn:'🔄 تحديث البيانات', prtBtn:'🖨️ طباعة / PDF', comp:'شركة نيلفرت للتجارة الزراعية ذ.م.م', addr:'NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815', sub:'نظام إدارة حركة الآليات ومخزون أكياس التعبئة', rem:'الرصيد المتبقي بالمستودع من أكياس التعبئة', stat:'حالة المخزون الحالي من أكياس التعبئة', ok:'المخزون كافٍ', low:'المخزون منخفض!', in:'عدد الآليات الداخلة إلى الشركة', out:'عدد الآليات الخارجة من الشركة', outTon:'كمية خارجة من الشركة (طن)', port:'كمية داخلة من المرفأ (طن)', scale:'كمية داخلة من القبان (طن)', diff:'فرق الوزن (طن)', upd:'آخر تحديث: ' },
-  tr: { dir:'ltr', langBtn:'العربية 🇸🇾', refBtn:'🔄 Verileri Güncelle', prtBtn:'🖨️ Yazdır / PDF', comp:'NILFERT TARIM TİCARET LTD. ŞTİ.', addr:'NILFERT AGRO TRADING LLC | Halep - Aziziye - Latin Kilisesi Yanı | Tel: 0988652815', sub:'Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi', rem:'Depoda Kalan Çuval Stoğu (Adet)', stat:'Mevcut Ambalaj Çuvalı Stok Durumu', ok:'Stok Yeterli', low:'Stok Düşük!', in:'Şirkete Giren Araç Sayısı', out:'Şirketten Çıkan Araç Sayısı', outTon:'Şirketten Çıkan Miktar (Ton)', port:'Limandan Gelen Miktar (Ton)', scale:'Kantardan Gelen Miktar (Ton)', diff:'Ağırlık Farkı (Ton)', upd:'Son Güncelleme: ' }
+  ar: { dir:'rtl', langBtn:'Türkçe 🇹🇷', refBtn:'🔄 تحديث البيانات', prtBtn:'🖨️ طباعة / PDF', comp:'شركة نيلفرت للتجارة الزراعية ذ.م.م', addr:'NILFERT AGRO TRADING LLC | حلب - العزيزية - بجانب كنيسة اللاتين | هاتف: 0988652815', sub:'نظام إدارة حركة الآليات ومخزون أكياس التعبئة', rem:'الرصيد المتبقي بالمستودع من أكياس التعبئة', stat:'حالة المخزون الحالي من أكياس التعبئة', ok:'المخزون كافٍ', low:'المخزون منخفض!', in:'عدد الآليات الداخلة إلى الشركة', out:'عدد الآليات الخارجة من الشركة', outTon:'كمية خارجة من الشركة (طن)', port:'كمية داخلة من المرفأ (طن)', scale:'كمية داخلة من القبان (طن)', diff:'فرق الوزن (طن)', upd:'آخر تحديث: ', bh: 'الكمية المتبقية في الباخرة BH.mountain (طن)' },
+  tr: { dir:'ltr', langBtn:'العربية 🇸🇾', refBtn:'🔄 Verileri Güncelle', prtBtn:'🖨️ Yazdır / PDF', comp:'NILFERT TARIM TİCARET LTD. ŞTİ.', addr:'NILFERT AGRO TRADING LLC | Halep - Aziziye - Latin Kilisesi Yanı | Tel: 0988652815', sub:'Araç Hareketleri ve Ambalaj Çuvalı Stok Yönetim Sistemi', rem:'Depoda Kalan Çuval Stoğu (Adet)', stat:'Mevcut Ambalaj Çuvalı Stok Durumu', ok:'Stok Yeterli', low:'Stok Düşük!', in:'Şirkete Giren Araç Sayısı', out:'Şirketten Çıkan Araç Sayısı', outTon:'Şirketten Çıkan Miktar (Ton)', port:'Limandan Gelen Miktar (Ton)', scale:'Kantardan Gelen Miktar (Ton)', diff:'Ağırlık Farkı (Ton)', upd:'Son Güncelleme: ', bh: 'BH.mountain Gemisinde Kalan Miktar (Ton)' }
 };
 
 function toggleLang() {
@@ -125,6 +126,7 @@ function toggleLang() {
   document.getElementById('t_addr').innerText = t.addr;
   document.getElementById('t_sub').innerText = t.sub;
   document.getElementById('l_rem').innerText = t.rem;
+ document.getElementById('l_bh').innerText = t.bh;
   document.getElementById('l_stat').innerText = t.stat;
   document.getElementById('l_in').innerText = t.in;
   document.getElementById('l_out').innerText = t.out;
@@ -138,6 +140,7 @@ function toggleLang() {
 function show(d) {
   const t = dict[lang];
   const r = Number(d.rem) || 0;
+ document.getElementById('bhMountain').innerText = Number(d.bhMountain || 0).toLocaleString('en-US', {maximumFractionDigits: 3});
   document.getElementById('rem').innerText = r.toLocaleString('en-US');
   const st = document.getElementById('stat');
   st.innerText = r > 10000 ? t.ok : t.low;
