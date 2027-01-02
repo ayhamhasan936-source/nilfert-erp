@@ -141,6 +141,11 @@ function show(d) {
   const t = dict[lang];
   const r = Number(d.rem) || 0;
  document.getElementById('bhMountain').innerText = Number(d.bhMountain || 0).toLocaleString('en-US', {maximumFractionDigits: 3});
+ if (d.shipName) {
+    document.getElementById('l_bh').innerText = (lang === 'tr')
+      ? d.shipName + ' Gemisinde Kalan Miktar (Ton)'
+      : 'الكمية المتبقية في الباخرة ' + d.shipName + ' (طن)';
+  }
   document.getElementById('rem').innerText = r.toLocaleString('en-US');
   const st = document.getElementById('stat');
   st.innerText = r > 10000 ? t.ok : t.low;
